@@ -1,0 +1,20 @@
+# Maven
+target/
+*.class
+
+# IntelliJ / Eclipse / VS Code
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Node (interface)
+gpc-web/node_modules/
+gpc-web/dist/
+
+# Système
+.DS_Store
+Thumbs.db
+*.log
