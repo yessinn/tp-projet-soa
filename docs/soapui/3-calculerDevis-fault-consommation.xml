@@ -1,0 +1,15 @@
+<!-- SOAP Fault attendue : DonneesInvalides / CONSOMMATION_INVALIDE (valeur négative) -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:gpc="http://soap.gpc.fss.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <gpc:calculerDevis>
+         <installation>
+            <consommationAnnuelleKwh>-100</consommationAnnuelleKwh>
+            <augmentationPct>0</augmentationPct>
+            <surfaceToitM2>60</surfaceToitM2>
+            <phase>TRI</phase>
+            <financement>CREDIT</financement>
+         </installation>
+      </gpc:calculerDevis>
+   </soapenv:Body>
+</soapenv:Envelope>

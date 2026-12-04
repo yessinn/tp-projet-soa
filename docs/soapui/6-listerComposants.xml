@@ -1,0 +1,9 @@
+<!-- Filtre XPath côté serveur : /catalogue/composants/composant[@categorie='onduleur'] -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:gpc="http://soap.gpc.fss.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <gpc:listerComposants>
+         <categorie>onduleur</categorie>
+      </gpc:listerComposants>
+   </soapenv:Body>
+</soapenv:Envelope>

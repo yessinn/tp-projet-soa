@@ -1,0 +1,15 @@
+<!-- SOAP Fault attendue : DonneesInvalides / TOIT_TROP_PETIT (toit de 5 m²) -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:gpc="http://soap.gpc.fss.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <gpc:calculerDevis>
+         <installation>
+            <consommationAnnuelleKwh>6000</consommationAnnuelleKwh>
+            <augmentationPct>0</augmentationPct>
+            <surfaceToitM2>5</surfaceToitM2>
+            <phase>MONO</phase>
+            <financement>COMPTANT</financement>
+         </installation>
+      </gpc:calculerDevis>
+   </soapenv:Body>
+</soapenv:Envelope>

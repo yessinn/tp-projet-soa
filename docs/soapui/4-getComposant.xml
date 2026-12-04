@@ -1,0 +1,9 @@
+<!-- Composant existant -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:gpc="http://soap.gpc.fss.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <gpc:getComposant>
+         <sku>PV-450</sku>
+      </gpc:getComposant>
+   </soapenv:Body>
+</soapenv:Envelope>

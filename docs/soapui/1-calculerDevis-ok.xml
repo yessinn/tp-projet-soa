@@ -1,0 +1,16 @@
+<!-- Requête valide : maison à Sfax, 4 800 kWh/an, toit 60 m², monophasé, PROSOL -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:gpc="http://soap.gpc.fss.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <gpc:calculerDevis>
+         <installation>
+            <referenceProjet>GPC-2026-001</referenceProjet>
+            <consommationAnnuelleKwh>4800</consommationAnnuelleKwh>
+            <augmentationPct>0</augmentationPct>
+            <surfaceToitM2>60</surfaceToitM2>
+            <phase>MONO</phase>
+            <financement>PROSOL</financement>
+         </installation>
+      </gpc:calculerDevis>
+   </soapenv:Body>
+</soapenv:Envelope>

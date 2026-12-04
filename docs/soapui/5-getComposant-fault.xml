@@ -1,0 +1,9 @@
+<!-- SOAP Fault attendue : ComposantIntrouvable -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:gpc="http://soap.gpc.fss.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <gpc:getComposant>
+         <sku>XX-999</sku>
+      </gpc:getComposant>
+   </soapenv:Body>
+</soapenv:Envelope>
