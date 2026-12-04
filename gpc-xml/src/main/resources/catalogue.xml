@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Catalogue des composants de Green Power Company (GPC), installateur solaire à Sfax.
+     Données d'exemple : prix et stocks inventés. Validé par catalogue.xsd. -->
+<catalogue xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="catalogue.xsd"
+           entreprise="Green Power Company" ville="Sfax" devise="TND" dateMiseAJour="2026-12-01">
+  <entrepots>
+    <entrepot code="W1" type="lourd"><nom>Entrepôt 1 - matériel lourd</nom><ville>Sfax</ville></entrepot>
+    <entrepot code="W2" type="leger"><nom>Entrepôt 2 - petit matériel</nom><ville>Sfax</ville></entrepot>
+  </entrepots>
+  <fournisseurs>
+    <fournisseur code="F01"><nom>SolarTech Distribution</nom><ville>Tunis</ville><email>contact@solartech.tn</email></fournisseur>
+    <fournisseur code="F02"><nom>Electro Sfax</nom><ville>Sfax</ville><email>ventes@electrosfax.tn</email></fournisseur>
+    <fournisseur code="F03"><nom>Câbles du Sud</nom><ville>Gabès</ville><email>commandes@cablesdusud.tn</email></fournisseur>
+    <fournisseur code="F04"><nom>Alu Structures</nom><ville>Sfax</ville><email>info@alustructures.tn</email></fournisseur>
+    <fournisseur code="F05"><nom>Béton Sakiet</nom><ville>Sakiet Ezzit</ville><email>contact@betonsakiet.tn</email></fournisseur>
+  </fournisseurs>
+  <composants>
+    <composant sku="PV-450" categorie="panneau" entrepot="W1" fournisseur="F01">
+      <designation>Panneau photovoltaïque 450 W</designation>
+      <marque>JinkoSolar Tiger Neo</marque>
+      <prixUnitaire>330</prixUnitaire>
+      <stock unite="pcs" minimum="40">120</stock>
+      <emplacement>A1-01</emplacement>
+      <poidsKg>23</poidsKg>
+      <delaiLivraisonJours>7</delaiLivraisonJours>
+      <caracteristiques>
+        <puissanceW>450</puissanceW>
+        <surfaceM2>2</surfaceM2>
+      </caracteristiques>
+    </composant>
+    <composant sku="PV-550" categorie="panneau" entrepot="W1" fournisseur="F01">
+      <designation>Panneau photovoltaïque 550 W</designation>
+      <marque>JA Solar</marque>
+      <prixUnitaire>400</prixUnitaire>
+      <stock unite="pcs" minimum="20">46</stock>
+      <emplacement>A1-02</emplacement>
+      <poidsKg>28</poidsKg>
+      <delaiLivraisonJours>7</delaiLivraisonJours>
+      <caracteristiques>
+        <puissanceW>550</puissanceW>
+        <surfaceM2>2.6</surfaceM2>
+      </caracteristiques>
+    </composant>
+    <composant sku="BAL-25" categorie="structure" entrepot="W1" fournisseur="F05">
+      <designation>Lest en béton 25 kg</designation>
+      <marque>Local</marque>
+      <prixUnitaire>9</prixUnitaire>
+      <stock unite="pcs" minimum="80">300</stock>
+      <emplacement>A1-03</emplacement>
+      <poidsKg>25</poidsKg>
+      <delaiLivraisonJours>2</delaiLivraisonJours>
+    </composant>
+    <composant sku="RAIL-2M" categorie="structure" entrepot="W1" fournisseur="F04">
+      <designation>Rail aluminium 2 m</designation>
+      <marque>Local</marque>
+      <prixUnitaire>38</prixUnitaire>
+      <stock unite="pcs" minimum="30">100</stock>
+      <emplacement>A1-04</emplacement>
+      <poidsKg>1.6</poidsKg>
+      <delaiLivraisonJours>5</delaiLivraisonJours>
+    </composant>
+    <composant sku="RAIL-1M" categorie="structure" entrepot="W1" fournisseur="F04">
+      <designation>Rail aluminium 1 m</designation>
+      <marque>Local</marque>
+      <prixUnitaire>20</prixUnitaire>
+      <stock unite="pcs" minimum="80">300</stock>
+      <emplacement>A1-05</emplacement>
+      <poidsKg>0.8</poidsKg>
+      <delaiLivraisonJours>5</delaiLivraisonJours>
+    </composant>
+    <composant sku="CLAMP-AL" categorie="structure" entrepot="W1" fournisseur="F04">
+      <designation>Pince de fixation aluminium</designation>
+      <marque>Local</marque>
+      <prixUnitaire>3.5</prixUnitaire>
+      <stock unite="pcs" minimum="100">400</stock>
+      <emplacement>A1-06</emplacement>
+      <poidsKg>0.1</poidsKg>
+      <delaiLivraisonJours>5</delaiLivraisonJours>
+    </composant>
+    <composant sku="INV-3.6" categorie="onduleur" entrepot="W2" fournisseur="F01">
+      <designation>Onduleur monophasé 3,6 kW</designation>
+      <marque>SolaX X1-Boost 3.6K</marque>
+      <prixUnitaire>1900</prixUnitaire>
+      <stock unite="pcs" minimum="5">15</stock>
+      <emplacement>B1-01</emplacement>
+      <poidsKg>17</poidsKg>
+      <delaiLivraisonJours>7</delaiLivraisonJours>
+      <caracteristiques>
+        <puissanceW>3600</puissanceW>
+      </caracteristiques>
+    </composant>
+    <composant sku="INV-5.0" categorie="onduleur" entrepot="W2" fournisseur="F01">
+      <designation>Onduleur monophasé 5 kW</designation>
+      <marque>SolaX X1-Boost 5.0K</marque>
+      <prixUnitaire>2500</prixUnitaire>
+      <stock unite="pcs" minimum="3">8</stock>
+      <emplacement>B1-02</emplacement>
+      <poidsKg>19</poidsKg>
+      <delaiLivraisonJours>7</delaiLivraisonJours>
+      <caracteristiques>
+        <puissanceW>5000</puissanceW>
+      </caracteristiques>
+    </composant>
+    <composant sku="INV-T6" categorie="onduleur" entrepot="W2" fournisseur="F01">
+      <designation>Onduleur triphasé 6 kW</designation>
+      <marque>SolaX X3-Boost 6K</marque>
+      <prixUnitaire>3400</prixUnitaire>
+      <stock unite="pcs" minimum="2">6</stock>
+      <emplacement>B1-12</emplacement>
+      <poidsKg>22</poidsKg>
+      <delaiLivraisonJours>7</delaiLivraisonJours>
+      <caracteristiques>
+        <puissanceW>6000</puissanceW>
+      </caracteristiques>
+    </composant>
+    <composant sku="INV-T10" categorie="onduleur" entrepot="W2" fournisseur="F01">
+      <designation>Onduleur triphasé 10 kW</designation>
+      <marque>SolaX X3-Boost 10K</marque>
+      <prixUnitaire>4600</prixUnitaire>
+      <stock unite="pcs" minimum="2">1</stock>
+      <emplacement>B1-13</emplacement>
+      <poidsKg>26</poidsKg>
+      <delaiLivraisonJours>7</delaiLivraisonJours>
+      <caracteristiques>
+        <puissanceW>10000</puissanceW>
+      </caracteristiques>
+    </composant>
+    <composant sku="BRK-DC-16" categorie="disjoncteur" entrepot="W2" fournisseur="F02">
+      <designation>Disjoncteur DC 2P 16 A 1000 V</designation>
+      <marque>Schneider Electric</marque>
+      <prixUnitaire>85</prixUnitaire>
+      <stock unite="pcs" minimum="25">80</stock>
+      <emplacement>B1-03</emplacement>
+      <poidsKg>0.3</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="BRK-AC-20" categorie="disjoncteur" entrepot="W2" fournisseur="F02">
+      <designation>Disjoncteur AC 2P 20 A courbe C</designation>
+      <marque>Legrand</marque>
+      <prixUnitaire>28</prixUnitaire>
+      <stock unite="pcs" minimum="25">80</stock>
+      <emplacement>B1-04</emplacement>
+      <poidsKg>0.2</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="BRK-AC-32" categorie="disjoncteur" entrepot="W2" fournisseur="F02">
+      <designation>Disjoncteur AC 2P 32 A courbe C</designation>
+      <marque>Legrand</marque>
+      <prixUnitaire>35</prixUnitaire>
+      <stock unite="pcs" minimum="15">40</stock>
+      <emplacement>B1-05</emplacement>
+      <poidsKg>0.2</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="BRK-AC4-16" categorie="disjoncteur" entrepot="W2" fournisseur="F02">
+      <designation>Disjoncteur AC 4P 16 A courbe C</designation>
+      <marque>Legrand</marque>
+      <prixUnitaire>95</prixUnitaire>
+      <stock unite="pcs" minimum="10">30</stock>
+      <emplacement>B1-14</emplacement>
+      <poidsKg>0.4</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="BRK-AC4-20" categorie="disjoncteur" entrepot="W2" fournisseur="F02">
+      <designation>Disjoncteur AC 4P 20 A courbe C</designation>
+      <marque>Legrand</marque>
+      <prixUnitaire>105</prixUnitaire>
+      <stock unite="pcs" minimum="10">8</stock>
+      <emplacement>B1-15</emplacement>
+      <poidsKg>0.4</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="BOX-BRK" categorie="coffret" entrepot="W2" fournisseur="F02">
+      <designation>Coffret disjoncteurs IP65</designation>
+      <marque>Legrand</marque>
+      <prixUnitaire>45</prixUnitaire>
+      <stock unite="pcs" minimum="30">100</stock>
+      <emplacement>B1-06</emplacement>
+      <poidsKg>1.5</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="BOX-INV" categorie="coffret" entrepot="W2" fournisseur="F02">
+      <designation>Coffret onduleur IP65</designation>
+      <marque>Legrand</marque>
+      <prixUnitaire>70</prixUnitaire>
+      <stock unite="pcs" minimum="15">50</stock>
+      <emplacement>B1-07</emplacement>
+      <poidsKg>2.5</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="CAB-MC4-M" categorie="cable" entrepot="W2" fournisseur="F03">
+      <designation>Câble solaire 4 mm² MC4 mâle</designation>
+      <marque>Stäubli</marque>
+      <prixUnitaire>14</prixUnitaire>
+      <stock unite="pcs" minimum="60">200</stock>
+      <emplacement>B1-08</emplacement>
+      <poidsKg>0.6</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="CAB-MC4-F" categorie="cable" entrepot="W2" fournisseur="F03">
+      <designation>Câble solaire 4 mm² MC4 femelle</designation>
+      <marque>Stäubli</marque>
+      <prixUnitaire>14</prixUnitaire>
+      <stock unite="pcs" minimum="60">200</stock>
+      <emplacement>B1-09</emplacement>
+      <poidsKg>0.6</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="CAB-EARTH-6" categorie="cable" entrepot="W2" fournisseur="F03">
+      <designation>Câble de terre 6 mm² vert-jaune, 10 m</designation>
+      <marque>Local</marque>
+      <prixUnitaire>22</prixUnitaire>
+      <stock unite="rouleau" minimum="20">60</stock>
+      <emplacement>B1-10</emplacement>
+      <poidsKg>1</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+    <composant sku="TIE-CAB" categorie="accessoire" entrepot="W2" fournisseur="F03">
+      <designation>Colliers de serrage, paquet de 100</designation>
+      <marque>Local</marque>
+      <prixUnitaire>6</prixUnitaire>
+      <stock unite="paquet" minimum="40">150</stock>
+      <emplacement>B1-11</emplacement>
+      <poidsKg>0.2</poidsKg>
+      <delaiLivraisonJours>3</delaiLivraisonJours>
+    </composant>
+  </composants>
+</catalogue>

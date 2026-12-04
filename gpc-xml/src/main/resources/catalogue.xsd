@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Schéma du catalogue GPC.
+  Il valide la structure (ordre des éléments, cardinalités) et les valeurs :
+  types simples restreints (pattern, enumeration, bornes), unicité des codes (xs:key)
+  et références vers les entrepôts et les fournisseurs (xs:keyref).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <!-- ======================= Types simples ======================= -->
+
+  <!-- Code article : 2 à 5 lettres puis des segments, ex. PV-450, INV-3.6, CAB-EARTH-6 -->
+  <xs:simpleType name="SkuType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{2,5}(-[A-Z0-9.]{1,6}){1,2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CategorieType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="panneau"/>
+      <xs:enumeration value="onduleur"/>
+      <xs:enumeration value="structure"/>
+      <xs:enumeration value="disjoncteur"/>
+      <xs:enumeration value="coffret"/>
+      <xs:enumeration value="cable"/>
+      <xs:enumeration value="accessoire"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CodeEntrepotType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="W1"/>
+      <xs:enumeration value="W2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CodeFournisseurType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="F[0-9]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Prix en dinars : strictement positif, 3 décimales au plus (millimes) -->
+  <xs:simpleType name="PrixType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+      <xs:maxInclusive value="100000"/>
+      <xs:fractionDigits value="3"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="UniteType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="pcs"/>
+      <xs:enumeration value="rouleau"/>
+      <xs:enumeration value="paquet"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Emplacement sur l'étagère : A1-01, B1-12 ... -->
+  <xs:simpleType name="EmplacementType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z][0-9]-[0-9]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[^@\s]+@[^@\s]+\.[a-z]{2,}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TexteCourtType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="2"/>
+      <xs:maxLength value="120"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ======================= Types complexes ======================= -->
+
+  <!-- Stock : valeur = quantité, attributs = unité et seuil minimum -->
+  <xs:complexType name="StockType">
+    <xs:simpleContent>
+      <xs:extension base="xs:nonNegativeInteger">
+        <xs:attribute name="unite" type="UniteType" use="required"/>
+        <xs:attribute name="minimum" type="xs:nonNegativeInteger" use="required"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="CaracteristiquesType">
+    <xs:sequence>
+      <xs:element name="puissanceW">
+        <xs:simpleType>
+          <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="20000"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="surfaceM2" minOccurs="0">
+        <xs:simpleType>
+          <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0"/>
+            <xs:maxInclusive value="5"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ComposantType">
+    <xs:sequence>
+      <xs:element name="designation" type="TexteCourtType"/>
+      <xs:element name="marque" type="TexteCourtType"/>
+      <xs:element name="prixUnitaire" type="PrixType"/>
+      <xs:element name="stock" type="StockType"/>
+      <xs:element name="emplacement" type="EmplacementType"/>
+      <xs:element name="poidsKg">
+        <xs:simpleType>
+          <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0"/>
+            <xs:maxInclusive value="1000"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="delaiLivraisonJours">
+        <xs:simpleType>
+          <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="90"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="caracteristiques" type="CaracteristiquesType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="sku" type="SkuType" use="required"/>
+    <xs:attribute name="categorie" type="CategorieType" use="required"/>
+    <xs:attribute name="entrepot" type="CodeEntrepotType" use="required"/>
+    <xs:attribute name="fournisseur" type="CodeFournisseurType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="EntrepotType">
+    <xs:sequence>
+      <xs:element name="nom" type="TexteCourtType"/>
+      <xs:element name="ville" type="TexteCourtType"/>
+    </xs:sequence>
+    <xs:attribute name="code" type="CodeEntrepotType" use="required"/>
+    <xs:attribute name="type" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="lourd"/>
+          <xs:enumeration value="leger"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="FournisseurType">
+    <xs:sequence>
+      <xs:element name="nom" type="TexteCourtType"/>
+      <xs:element name="ville" type="TexteCourtType"/>
+      <xs:element name="email" type="EmailType"/>
+    </xs:sequence>
+    <xs:attribute name="code" type="CodeFournisseurType" use="required"/>
+  </xs:complexType>
+
+  <!-- ======================= Élément racine ======================= -->
+
+  <xs:element name="catalogue">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="entrepots">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="entrepot" type="EntrepotType" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="fournisseurs">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="fournisseur" type="FournisseurType" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="composants">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="composant" type="ComposantType" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="entreprise" type="TexteCourtType" use="required"/>
+      <xs:attribute name="ville" type="TexteCourtType" use="required"/>
+      <xs:attribute name="devise" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="dateMiseAJour" type="xs:date" use="required"/>
+    </xs:complexType>
+
+    <!-- Unicité : un SKU, un code d'entrepôt et un code de fournisseur n'apparaissent qu'une fois -->
+    <xs:key name="cleComposant">
+      <xs:selector xpath="composants/composant"/>
+      <xs:field xpath="@sku"/>
+    </xs:key>
+    <xs:key name="cleEntrepot">
+      <xs:selector xpath="entrepots/entrepot"/>
+      <xs:field xpath="@code"/>
+    </xs:key>
+    <xs:key name="cleFournisseur">
+      <xs:selector xpath="fournisseurs/fournisseur"/>
+      <xs:field xpath="@code"/>
+    </xs:key>
+    <!-- Intégrité référentielle : un composant pointe vers un entrepôt et un fournisseur qui existent -->
+    <xs:keyref name="refEntrepot" refer="cleEntrepot">
+      <xs:selector xpath="composants/composant"/>
+      <xs:field xpath="@entrepot"/>
+    </xs:keyref>
+    <xs:keyref name="refFournisseur" refer="cleFournisseur">
+      <xs:selector xpath="composants/composant"/>
+      <xs:field xpath="@fournisseur"/>
+    </xs:keyref>
+  </xs:element>
+</xs:schema>

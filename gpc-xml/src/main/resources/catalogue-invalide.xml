@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Catalogue VOLONTAIREMENT FAUX, pour montrer ce que le schéma XSD refuse :
+     prix négatif, SKU mal formé, entrepôt inconnu, catégorie inconnue, SKU en double,
+     fournisseur qui n'existe pas, stock négatif. -->
+<catalogue entreprise="Green Power Company" ville="Sfax" devise="TND" dateMiseAJour="2026-12-01">
+  <entrepots>
+    <entrepot code="W1" type="lourd"><nom>Entrepôt 1</nom><ville>Sfax</ville></entrepot>
+  </entrepots>
+  <fournisseurs>
+    <fournisseur code="F01"><nom>SolarTech Distribution</nom><ville>Tunis</ville><email>contact@solartech.tn</email></fournisseur>
+  </fournisseurs>
+  <composants>
+    <composant sku="PV-450" categorie="panneau" entrepot="W1" fournisseur="F01">
+      <designation>Panneau 450 W</designation>
+      <marque>JinkoSolar</marque>
+      <prixUnitaire>-330</prixUnitaire>
+      <stock unite="pcs" minimum="40">120</stock>
+      <emplacement>A1-01</emplacement>
+      <poidsKg>23</poidsKg>
+      <delaiLivraisonJours>7</delaiLivraisonJours>
+    </composant>
+    <composant sku="pv450" categorie="batterie" entrepot="W3" fournisseur="F01">
+      <designation>Batterie</designation>
+      <marque>Inconnue</marque>
+      <prixUnitaire>900</prixUnitaire>
+      <stock unite="pcs" minimum="2">-5</stock>
+      <emplacement>A1-02</emplacement>
+      <poidsKg>40</poidsKg>
+      <delaiLivraisonJours>10</delaiLivraisonJours>
+    </composant>
+    <composant sku="PV-450" categorie="panneau" entrepot="W1" fournisseur="F09">
+      <designation>Doublon du PV-450</designation>
+      <marque>JinkoSolar</marque>
+      <prixUnitaire>330</prixUnitaire>
+      <stock unite="pcs" minimum="40">10</stock>
+      <emplacement>A1-03</emplacement>
+      <poidsKg>23</poidsKg>
+      <delaiLivraisonJours>7</delaiLivraisonJours>
+    </composant>
+  </composants>
+</catalogue>
