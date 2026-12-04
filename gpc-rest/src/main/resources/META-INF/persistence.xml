@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <!-- Unité de persistance : Hibernate sur MySQL. Le schéma est créé par sql/gpc_solar.sql. -->
+    <persistence-unit name="gpcPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        <class>tn.fss.gpc.rest.model.Client</class>
+        <class>tn.fss.gpc.rest.model.Composant</class>
+        <class>tn.fss.gpc.rest.model.Projet</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- Valeurs par défaut ; JpaUtil les remplace par DB_URL / DB_USER / DB_PASSWORD si elles sont définies -->
+            <property name="jakarta.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/gpc_solar?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=Africa/Tunis&amp;characterEncoding=UTF-8"/>
+            <property name="jakarta.persistence.jdbc.user" value="gpc"/>
+            <property name="jakarta.persistence.jdbc.password" value="gpc123"/>
+
+            <property name="hibernate.hbm2ddl.auto" value="none"/>
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>
