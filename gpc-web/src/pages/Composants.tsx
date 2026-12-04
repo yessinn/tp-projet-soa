@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { api, Composant, tnd } from "../api";
-import { BlocErreur, Champ, Entrepot, Modale } from "../ui";
+import { BlocErreur, Champ, Entrepot, Modale, nombre } from "../ui";
 
 const CATEGORIES = ["panneau", "onduleur", "structure", "disjoncteur", "coffret", "cable", "accessoire"];
 const VIDE: Composant = { sku: "", designation: "", marque: "", categorie: "panneau", entrepot: "W1", prixUnitaire: 0, stock: 0, stockMinimum: 0 };
@@ -141,9 +141,9 @@ function FormComposant({ initial, onFermer, onEnregistre }:
           </Champ>
         </div>
         <div className="trois">
-          <Champ label="Prix unitaire (TND)"><input type="number" step="0.001" value={c.prixUnitaire} onChange={(e) => maj("prixUnitaire", Number(e.target.value))} /></Champ>
-          <Champ label="Stock"><input type="number" value={c.stock} onChange={(e) => maj("stock", Number(e.target.value))} /></Champ>
-          <Champ label="Stock minimum"><input type="number" value={c.stockMinimum} onChange={(e) => maj("stockMinimum", Number(e.target.value))} /></Champ>
+          <Champ label="Prix unitaire (TND)"><input type="number" step="0.001" value={c.prixUnitaire} onChange={(e) => maj("prixUnitaire", nombre(e.target.value))} /></Champ>
+          <Champ label="Stock"><input type="number" value={c.stock} onChange={(e) => maj("stock", nombre(e.target.value))} /></Champ>
+          <Champ label="Stock minimum"><input type="number" value={c.stockMinimum} onChange={(e) => maj("stockMinimum", nombre(e.target.value))} /></Champ>
         </div>
         <BlocErreur erreur={erreur} />
         <div className="pied-modale">

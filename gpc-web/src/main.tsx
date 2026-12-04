@@ -21,7 +21,7 @@ function App() {
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
-    const f = () => setPage(lire());
+    const f = () => { setPage(lire()); window.scrollTo(0, 0); };
     window.addEventListener("hashchange", f);
     return () => window.removeEventListener("hashchange", f);
   }, []);

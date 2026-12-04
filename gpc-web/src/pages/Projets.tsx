@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from "react";
 import { api, Client, Devis, nb, Projet, Statut, tnd } from "../api";
-import { BadgeStatut, BlocErreur, Champ, Modale } from "../ui";
+import { BadgeStatut, BlocErreur, Champ, Modale, nombre } from "../ui";
 
 const STATUTS: Statut[] = ["DEMANDE", "DEVIS", "ACCEPTE", "INSTALLE", "ANNULE"];
 
@@ -147,17 +147,17 @@ function FormProjet({ initial, clients, onFermer, onEnregistre }:
     <Modale titre={p.id ? `Modifier ${initial.reference}` : "Nouveau projet"} onFermer={onFermer}>
       <form onSubmit={envoyer} className="formulaire">
         <Champ label="Client">
-          <select value={p.clientId} onChange={(e) => maj("clientId", Number(e.target.value))}>
+          <select value={p.clientId} onChange={(e) => maj("clientId", nombre(e.target.value))}>
             {clients.map((c) => <option key={c.id} value={c.id}>{c.prenom} {c.nom} – {c.ville}</option>)}
           </select>
         </Champ>
         <Champ label="Adresse du site"><input value={p.adresse} onChange={(e) => maj("adresse", e.target.value)} /></Champ>
         <div className="deux">
           <Champ label="Consommation annuelle (kWh)" aide="somme des 12 dernières factures STEG">
-            <input type="number" value={p.consommationKwh} onChange={(e) => maj("consommationKwh", Number(e.target.value))} />
+            <input type="number" value={p.consommationKwh} onChange={(e) => maj("consommationKwh", nombre(e.target.value))} />
           </Champ>
           <Champ label="Surface du toit (m²)" aide="60 % est utilisable pour les panneaux">
-            <input type="number" value={p.surfaceToitM2} onChange={(e) => maj("surfaceToitM2", Number(e.target.value))} />
+            <input type="number" value={p.surfaceToitM2} onChange={(e) => maj("surfaceToitM2", nombre(e.target.value))} />
           </Champ>
         </div>
         <div className="deux">

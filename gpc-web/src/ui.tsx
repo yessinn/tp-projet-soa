@@ -1,5 +1,5 @@
 // Petits composants d'interface partagés : fenêtre modale, message d'erreur, champ de formulaire, badges.
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 import { ErreurApi } from "./api";
 
 export function Modale({ titre, onFermer, children, large }: { titre: string; onFermer: () => void; children: ReactNode; large?: boolean }) {
@@ -23,10 +23,12 @@ export function Modale({ titre, onFermer, children, large }: { titre: string; on
 
 /** Affiche une erreur de l'API : code HTTP, code d'erreur, message et détails. */
 export function BlocErreur({ erreur }: { erreur: unknown }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (erreur) ref.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, [erreur]);
   if (!erreur) return null;
   const e = erreur instanceof ErreurApi ? erreur : new ErreurApi(0, "ERREUR", String(erreur));
   return (
-    <div className="alerte erreur" role="alert">
+    <div className="alerte erreur" role="alert" ref={ref}>
       <div className="alerte-tete">
         {e.statut > 0 && <span className="code-http">HTTP {e.statut}</span>}
         <strong>{e.code}</strong>
@@ -68,4 +70,9 @@ export function Notification({ texte, onFin }: { texte: string; onFin: () => voi
     return () => clearTimeout(t);
   }, [texte, onFin]);
   return <div className="toast" role="status">✔ {texte}</div>;
+}
+
+/** Valeur d'un champ numérique : vide pendant la saisie, nombre sinon (évite le « 0 » collé devant). */
+export function nombre(v: string): number {
+  return (v === "" ? "" : Number(v)) as number;
 }
