@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Contrat WSDL du service DevisService (document/literal wrapped), tel que publié par
+  ServeurJWS sur http://localhost:8081/gpc/DevisService?wsdl (le XSD est ici placé dans <types>).
+  Le client est généré à partir de ce fichier avec wsimport : il ne dépend pas du code du serveur.
+-->
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:tns="http://soap.gpc.fss.tn/"
+             targetNamespace="http://soap.gpc.fss.tn/"
+             name="DevisService">
+
+  <types>
+    <xsd:schema version="1.0" targetNamespace="http://soap.gpc.fss.tn/">
+
+      <!-- Éléments enveloppes des opérations (style wrapped) -->
+      <xsd:element name="calculerDevis" type="tns:calculerDevis"/>
+      <xsd:element name="calculerDevisResponse" type="tns:calculerDevisResponse"/>
+      <xsd:element name="getComposant" type="tns:getComposant"/>
+      <xsd:element name="getComposantResponse" type="tns:getComposantResponse"/>
+      <xsd:element name="listerComposants" type="tns:listerComposants"/>
+      <xsd:element name="listerComposantsResponse" type="tns:listerComposantsResponse"/>
+      <!-- Détails des SOAP Faults -->
+      <xsd:element name="DonneesInvalides" type="tns:erreurGpc"/>
+      <xsd:element name="ComposantIntrouvable" type="tns:erreurGpc"/>
+      <!-- Racines JAXB (@XmlRootElement) -->
+      <xsd:element name="devis" type="tns:devis"/>
+      <xsd:element name="installation" type="tns:installation"/>
+
+      <xsd:complexType name="calculerDevis">
+        <xsd:sequence>
+          <xsd:element name="installation" type="tns:installation" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="calculerDevisResponse">
+        <xsd:sequence>
+          <xsd:element name="devis" type="tns:devis" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getComposant">
+        <xsd:sequence>
+          <xsd:element name="sku" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="getComposantResponse">
+        <xsd:sequence>
+          <xsd:element name="composant" type="tns:composant" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="listerComposants">
+        <xsd:sequence>
+          <xsd:element name="categorie" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="listerComposantsResponse">
+        <xsd:sequence>
+          <xsd:element name="composant" type="tns:composant" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <!-- Objets métier -->
+      <xsd:complexType name="installation">
+        <xsd:sequence>
+          <xsd:element name="referenceProjet" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="consommationAnnuelleKwh" type="xsd:double"/>
+          <xsd:element name="augmentationPct" type="xsd:double"/>
+          <xsd:element name="surfaceToitM2" type="xsd:double"/>
+          <xsd:element name="phase" type="tns:phase"/>
+          <xsd:element name="financement" type="tns:financement"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="devis">
+        <xsd:sequence>
+          <xsd:element name="reference" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="referenceProjet" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="dateEmission" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="validiteJours" type="xsd:int"/>
+          <xsd:element name="phase" type="tns:phase" minOccurs="0"/>
+          <xsd:element name="financement" type="tns:financement" minOccurs="0"/>
+          <xsd:element name="besoinAnnuelKwh" type="xsd:double"/>
+          <xsd:element name="puissanceKwc" type="xsd:double"/>
+          <xsd:element name="nombrePanneaux" type="xsd:int"/>
+          <xsd:element name="productionAnnuelleKwh" type="xsd:double"/>
+          <xsd:element name="tauxCouverturePct" type="xsd:double"/>
+          <xsd:element name="lignes" minOccurs="0">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="ligne" type="tns:ligneDevis" minOccurs="0" maxOccurs="unbounded"/>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="totalMateriel" type="xsd:double"/>
+          <xsd:element name="mainOeuvre" type="xsd:double"/>
+          <xsd:element name="fraisAdministratifs" type="xsd:double"/>
+          <xsd:element name="totalHT" type="xsd:double"/>
+          <xsd:element name="tauxTvaPct" type="xsd:double"/>
+          <xsd:element name="montantTva" type="xsd:double"/>
+          <xsd:element name="totalTTC" type="xsd:double"/>
+          <xsd:element name="subventionProsol" type="xsd:double"/>
+          <xsd:element name="netAPayer" type="xsd:double"/>
+          <xsd:element name="acomptePct" type="xsd:double"/>
+          <xsd:element name="acompte" type="xsd:double"/>
+          <xsd:element name="economieAnnuelle" type="xsd:double"/>
+          <xsd:element name="retourInvestissementAns" type="xsd:double"/>
+          <xsd:element name="explications" minOccurs="0">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="explication" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+              </xsd:sequence>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="ligneDevis">
+        <xsd:sequence>
+          <xsd:element name="designation" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="quantite" type="xsd:int"/>
+          <xsd:element name="prixUnitaire" type="xsd:double"/>
+          <xsd:element name="total" type="xsd:double"/>
+        </xsd:sequence>
+        <xsd:attribute name="sku" type="xsd:string" use="required"/>
+      </xsd:complexType>
+
+      <xsd:complexType name="composant">
+        <xsd:sequence>
+          <xsd:element name="designation" type="xsd:string"/>
+          <xsd:element name="marque" type="xsd:string"/>
+          <xsd:element name="prixUnitaire" type="xsd:double"/>
+          <xsd:element name="stock" type="tns:stock"/>
+          <xsd:element name="emplacement" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="poidsKg" type="xsd:double"/>
+          <xsd:element name="delaiLivraisonJours" type="xsd:int"/>
+          <xsd:element name="caracteristiques" type="tns:caracteristiques" minOccurs="0"/>
+        </xsd:sequence>
+        <xsd:attribute name="sku" type="xsd:string" use="required"/>
+        <xsd:attribute name="categorie" type="xsd:string" use="required"/>
+        <xsd:attribute name="entrepot" type="xsd:string" use="required"/>
+        <xsd:attribute name="fournisseur" type="xsd:string"/>
+      </xsd:complexType>
+
+      <xsd:complexType name="stock">
+        <xsd:simpleContent>
+          <xsd:extension base="xsd:int">
+            <xsd:attribute name="unite" type="xsd:string"/>
+            <xsd:attribute name="minimum" type="xsd:int" use="required"/>
+          </xsd:extension>
+        </xsd:simpleContent>
+      </xsd:complexType>
+
+      <xsd:complexType name="caracteristiques">
+        <xsd:sequence>
+          <xsd:element name="puissanceW" type="xsd:int"/>
+          <xsd:element name="surfaceM2" type="xsd:double" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="erreurGpc">
+        <xsd:sequence>
+          <xsd:element name="code" type="xsd:string" minOccurs="0"/>
+          <xsd:element name="message" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:simpleType name="phase">
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="MONO"/>
+          <xsd:enumeration value="TRI"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+
+      <xsd:simpleType name="financement">
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="COMPTANT"/>
+          <xsd:enumeration value="CREDIT"/>
+          <xsd:enumeration value="PROSOL"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:schema>
+  </types>
+
+  <!-- Messages -->
+  <message name="calculerDevis">
+    <part name="parameters" element="tns:calculerDevis"/>
+  </message>
+  <message name="calculerDevisResponse">
+    <part name="parameters" element="tns:calculerDevisResponse"/>
+  </message>
+  <message name="getComposant">
+    <part name="parameters" element="tns:getComposant"/>
+  </message>
+  <message name="getComposantResponse">
+    <part name="parameters" element="tns:getComposantResponse"/>
+  </message>
+  <message name="listerComposants">
+    <part name="parameters" element="tns:listerComposants"/>
+  </message>
+  <message name="listerComposantsResponse">
+    <part name="parameters" element="tns:listerComposantsResponse"/>
+  </message>
+  <message name="DonneesInvalidesException">
+    <part name="fault" element="tns:DonneesInvalides"/>
+  </message>
+  <message name="ComposantIntrouvableException">
+    <part name="fault" element="tns:ComposantIntrouvable"/>
+  </message>
+
+  <!-- Interface abstraite (portType) -->
+  <portType name="DevisService">
+    <operation name="calculerDevis">
+      <input message="tns:calculerDevis"/>
+      <output message="tns:calculerDevisResponse"/>
+      <fault message="tns:DonneesInvalidesException" name="DonneesInvalidesException"/>
+    </operation>
+    <operation name="getComposant">
+      <input message="tns:getComposant"/>
+      <output message="tns:getComposantResponse"/>
+      <fault message="tns:ComposantIntrouvableException" name="ComposantIntrouvableException"/>
+    </operation>
+    <operation name="listerComposants">
+      <input message="tns:listerComposants"/>
+      <output message="tns:listerComposantsResponse"/>
+      <fault message="tns:DonneesInvalidesException" name="DonneesInvalidesException"/>
+    </operation>
+  </portType>
+
+  <!-- Liaison concrète : SOAP 1.1 sur HTTP, document/literal -->
+  <binding name="DevisServicePortBinding" type="tns:DevisService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+    <operation name="calculerDevis">
+      <soap:operation soapAction=""/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="DonneesInvalidesException"><soap:fault name="DonneesInvalidesException" use="literal"/></fault>
+    </operation>
+    <operation name="getComposant">
+      <soap:operation soapAction=""/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="ComposantIntrouvableException"><soap:fault name="ComposantIntrouvableException" use="literal"/></fault>
+    </operation>
+    <operation name="listerComposants">
+      <soap:operation soapAction=""/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+      <fault name="DonneesInvalidesException"><soap:fault name="DonneesInvalidesException" use="literal"/></fault>
+    </operation>
+  </binding>
+
+  <!-- Service : adresse du point d'accès -->
+  <service name="DevisService">
+    <port name="DevisServicePort" binding="tns:DevisServicePortBinding">
+      <soap:address location="http://localhost:8081/gpc/DevisService"/>
+    </port>
+  </service>
+</definitions>

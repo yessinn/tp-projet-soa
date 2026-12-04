@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>tn.fss.gpc</groupId>
+        <artifactId>gpc-solar</artifactId>
+        <version>1.0</version>
+    </parent>
+
+    <artifactId>gpc-soap-client</artifactId>
+    <packaging>jar</packaging>
+    <name>GPC - Client SOAP (proxy généré à partir du WSDL avec wsimport)</name>
+
+    <!--
+      Le client ne dépend PAS du code du serveur : il ne connaît que le contrat WSDL.
+      wsimport lit src/main/resources/wsdl/DevisService.wsdl (copie du ?wsdl publié par le serveur)
+      et génère dans target/generated-sources le proxy (stub) DevisService_Service / DevisService
+      et les classes JAXB (Installation, Devis, Composant ...).
+    -->
+
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.xml.ws</groupId>
+            <artifactId>jakarta.xml.ws-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.sun.xml.ws</groupId>
+            <artifactId>jaxws-rt</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.xml.bind</groupId>
+            <artifactId>jakarta.xml.bind-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-maven-plugin</artifactId>
+                <version>${jaxws.version}</version>
+                <executions>
+                    <execution>
+                        <id>wsimport-devis</id>
+                        <goals>
+                            <goal>wsimport</goal>
+                        </goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+                            <wsdlFiles>
+                                <wsdlFile>DevisService.wsdl</wsdlFile>
+                            </wsdlFiles>
+                            <!-- Adresse utilisée à l'exécution (modifiable par BindingProvider) -->
+                            <wsdlLocation>http://localhost:8081/gpc/DevisService?wsdl</wsdlLocation>
+                            <packageName>tn.fss.gpc.client.proxy</packageName>
+                            <keep>true</keep>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>tn.fss.gpc.client.ClientDevis</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
