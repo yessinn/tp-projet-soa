@@ -14,6 +14,7 @@ import java.util.List;
 public class MainXml {
 
     public static void main(String[] args) throws Exception {
+        ConsoleUtf8.activer();
         titre("1. Validation de catalogue.xml avec catalogue.xsd");
         afficherValidation(CatalogueXml.validerCatalogue());
 

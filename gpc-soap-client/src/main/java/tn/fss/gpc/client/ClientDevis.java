@@ -19,6 +19,7 @@ import tn.fss.gpc.client.proxy.Phase;
 public class ClientDevis {
 
     public static void main(String[] args) throws Exception {
+        System.setOut(new java.io.PrintStream(new java.io.FileOutputStream(java.io.FileDescriptor.out), true, java.nio.charset.StandardCharsets.UTF_8));
         DevisService proxy = FabriqueProxy.creer();
         System.out.println("Service SOAP : " + FabriqueProxy.adresse());
 

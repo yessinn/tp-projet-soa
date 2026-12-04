@@ -3,6 +3,7 @@ package tn.fss.gpc.soap.serveur;
 import jakarta.xml.ws.Endpoint;
 import tn.fss.gpc.soap.catalogue.DepotCatalogue;
 import tn.fss.gpc.soap.service.DevisService;
+import tn.fss.gpc.xml.ConsoleUtf8;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -22,6 +23,7 @@ public class ServeurJWS {
     public static final String URL_PAR_DEFAUT = "http://localhost:8081/gpc/DevisService";
 
     public static void main(String[] args) {
+        ConsoleUtf8.activer();
         String url = System.getProperty("soap.url", URL_PAR_DEFAUT);
 
         DepotCatalogue catalogue = new DepotCatalogue(); // valide catalogue.xml avec le XSD puis le charge avec JAXB
